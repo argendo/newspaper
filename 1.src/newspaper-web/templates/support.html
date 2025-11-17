@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Support{% endblock %}
+{% block content %}
+    <h2>System Information</h2>
+    <p><strong>User ID:</strong> {{ user_id }}</p>
+    <p><strong>Username:</strong> {{ username }}</p>
+    <p><strong>Request Token for Support:</strong></p>
+    <div style="width: 42%; word-wrap: break-word; overflow-wrap: break-word;">
+        {{ support_token }}
+    </div>
+    <p>Please provide the request token when contacting support.</p>
+    </style>
+{% endblock %}

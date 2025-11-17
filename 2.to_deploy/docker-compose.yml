@@ -1,0 +1,36 @@
+services:
+  newspaper-web:
+    container_name: newspaper-web
+    build:
+      context: ../1.src/newspaper-web
+      dockerfile: ../../2.to_deploy/webDockerfile
+    ports:
+      - "8000:5000"
+    environment:
+      - FLASK_APP=app.py
+      - FLAG=MCTF{R5S_M4n_Th4T5_s0_fUnNY!}
+    networks:
+      - newspaper-web-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:5000/"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  newspaper-admin:
+    container_name: newspaper-admin
+    build:
+      context: ../1.src/newspaper-admin
+      dockerfile: ../../2.to_deploy/adminDockerfile
+    volumes:
+      - ../1.src/newspaper-admin:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      newspaper-web:
+        condition: service_healthy
+    networks:
+      - newspaper-web-network
+
+networks:
+  newspaper-web-network:
